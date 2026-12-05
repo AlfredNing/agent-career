@@ -72,7 +72,7 @@ virtualenv/
 
 # 环境变量 / 本地配置
 .env
-.env.*
+.env
 !.env.example
 *.local
 
