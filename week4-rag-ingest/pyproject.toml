@@ -1,0 +1,30 @@
+[project]
+name = "rag-ingest"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "nq02390177", email = "nq02390177@alibaba-inc.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dashscope>=1.20.0",
+    "httpx>=0.29.0",
+    "mistune>=3,<4",
+    "pydantic>=2.14.4",
+    "pymupdf>=1.24,<2",
+]
+
+[project.scripts]
+rag-ingest = "rag_ingest:main"
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

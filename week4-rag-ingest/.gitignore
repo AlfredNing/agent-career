@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Virtual environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated assets and working files
+data/output/assets/
+data/output/.cache/
+data/output/.work/
+
+# Large local media inputs
+data/raw/*.mp4
+data/raw/*.mov
+data/raw/*.mkv
+data/raw/*.avi
