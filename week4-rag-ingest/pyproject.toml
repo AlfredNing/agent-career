@@ -28,3 +28,7 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
+[tool.pytest.ini_options]
+markers = [
+    "integration: 依赖本地大文件或真实外部服务的集成测试",
+]

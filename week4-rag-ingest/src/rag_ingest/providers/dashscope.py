@@ -16,22 +16,23 @@ class DashScopeOcr:
     DEFAULT_PROMPT = "Read all the text in the image."
 
     def __init__(
-        self,
-        *,
-        model: str = "qwen-vl-ocr",
-        prompt: str = DEFAULT_PROMPT,
-        timeout: float = 60.0,
-        caller: Callable[..., str] | None = None,
+            self,
+            *,
+            model: str = "qwen-vl-ocr",
+            prompt: str = DEFAULT_PROMPT,
+            timeout: float = 60.0,
+            caller: Callable[..., str] | None = None,
     ) -> None:
         self.model = model
         self.prompt = prompt
         self.timeout = timeout
         self._caller = caller or call_vlm
+        self.name = f"dashscope-ocr:{model}:v1"
 
     def read_image(
-        self,
-        image_bytes: bytes,
-        mime_type: str = "image/jpeg",
+            self,
+            image_bytes: bytes,
+            mime_type: str = "image/jpeg",
     ) -> str:
         return self._caller(
             image_bytes,
@@ -60,12 +61,12 @@ class DashScopeCaptioner:
     )
 
     def __init__(
-        self,
-        *,
-        model: str = DEFAULT_VLM_MODEL,
-        prompt: str = DEFAULT_PROMPT,
-        timeout: float = 60.0,
-        caller: Callable[..., str] | None = None,
+            self,
+            *,
+            model: str = DEFAULT_VLM_MODEL,
+            prompt: str = DEFAULT_PROMPT,
+            timeout: float = 60.0,
+            caller: Callable[..., str] | None = None,
     ) -> None:
         self.model = model
         self.prompt = prompt
@@ -74,11 +75,11 @@ class DashScopeCaptioner:
         self.name = f"dashscope-caption:{model}:v1"
 
     def caption(
-        self,
-        image_bytes: bytes,
-        mime_type: str,
-        *,
-        hint: str | None = None,
+            self,
+            image_bytes: bytes,
+            mime_type: str,
+            *,
+            hint: str | None = None,
     ) -> str:
         prompt = self.prompt
         if hint:
@@ -97,13 +98,13 @@ class DashScopeCaptioner:
         )
 
     def caption_video_frame(
-        self,
-        image_bytes: bytes,
-        mime_type: str,
-        *,
-        timestamp: float,
-        transcript_context: str | None = None,
-        hint: str | None = None,
+            self,
+            image_bytes: bytes,
+            mime_type: str,
+            *,
+            timestamp: float,
+            transcript_context: str | None = None,
+            hint: str | None = None,
     ) -> str:
         minutes = int(max(timestamp, 0.0)) // 60
         seconds = int(max(timestamp, 0.0)) % 60
@@ -140,13 +141,13 @@ class DashScopeTranscriber:
     CHUNK_BYTES = 3200
 
     def __init__(
-        self,
-        *,
-        model: str = "paraformer-realtime-v2",
-        language_hints: tuple[str, ...] = ("zh", "en"),
-        chunk_bytes: int = CHUNK_BYTES,
-        recognition_factory: Callable[[Callable[[object], None], Callable[[object], None]], Any]
-        | None = None,
+            self,
+            *,
+            model: str = "paraformer-realtime-v2",
+            language_hints: tuple[str, ...] = ("zh", "en"),
+            chunk_bytes: int = CHUNK_BYTES,
+            recognition_factory: Callable[[Callable[[object], None], Callable[[object], None]], Any]
+                                 | None = None,
     ) -> None:
         self.model = model
         self.language_hints = list(language_hints)
@@ -157,10 +158,10 @@ class DashScopeTranscriber:
         self._errors: list[str] = []
 
     def transcribe(
-        self,
-        wav_path: Path,
-        *,
-        on_progress: Callable[[float], None] | None = None,
+            self,
+            wav_path: Path,
+            *,
+            on_progress: Callable[[float], None] | None = None,
     ) -> list[TranscriptSegment]:
         self._sentences.clear()
         self._errors.clear()
@@ -241,8 +242,8 @@ class DashScopeTranscriber:
         with self._lock:
             for item in items:
                 if (
-                    isinstance(item, dict)
-                    and item.get("sentence_id") is not None
+                        isinstance(item, dict)
+                        and item.get("sentence_id") is not None
                 ):
                     self._sentences[int(item["sentence_id"])] = item
 
@@ -260,8 +261,8 @@ class DashScopeTranscriber:
         segments: list[TranscriptSegment] = []
 
         for sentence in sorted(
-            items,
-            key=lambda item: item.get("begin_time") or 0,
+                items,
+                key=lambda item: item.get("begin_time") or 0,
         ):
             text = str(sentence.get("text") or "").strip()
             if not text:
