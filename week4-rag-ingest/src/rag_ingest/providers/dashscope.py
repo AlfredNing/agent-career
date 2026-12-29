@@ -6,6 +6,7 @@ from pathlib import Path
 import threading
 from typing import Any
 
+from rag_ingest.enrich.caption import Captioner
 from rag_ingest.transcriber import TranscriptSegment
 from rag_ingest.vlm import DEFAULT_VLM_MODEL, call_vlm
 
@@ -43,7 +44,7 @@ class DashScopeOcr:
         )
 
 
-class DashScopeCaptioner:
+class DashScopeCaptioner(Captioner):
     """用百炼多模态模型为静态图片生成面向检索的 Caption。"""
 
     DEFAULT_PROMPT = (
